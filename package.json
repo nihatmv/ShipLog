@@ -1,0 +1,23 @@
+{
+  "name": "shiplog",
+  "version": "1.0.0",
+  "description": "GitHub commits and PRs, piped into a shared Telegram group.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json",
+    "register-hooks": "[ -f .shiplog-env ] && . ./.shiplog-env; tsx scripts/register-hooks.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.101.0"
+  }
+}

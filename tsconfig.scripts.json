@@ -1,0 +1,10 @@
+// The setup/dev scripts run under Node via tsx, so they need Node globals
+// (process, node:crypto) rather than the Workers runtime types.
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["scripts/**/*.ts", "src/github/payloads.ts", "test/fixtures.ts"]
+}

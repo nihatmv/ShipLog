@@ -1,0 +1,19 @@
+name = "shiplog"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Namespace "shiplog-SHIPLOG_DEDUPE", created with:
+#   npx wrangler kv namespace create SHIPLOG_DEDUPE
+[[kv_namespaces]]
+binding = "DEDUPE"
+id = "ec6b207f1b6c49f79331a759c5c76def"
+
+[vars]
+# Set to "1" to also mirror events to Notion (not implemented yet).
+NOTION_ENABLED = "0"
+
+# Secrets (never put these here — use `npx wrangler secret put <NAME>`):
+#   GITHUB_WEBHOOK_SECRET
+#   TELEGRAM_BOT_TOKEN
+#   TELEGRAM_CHAT_ID
